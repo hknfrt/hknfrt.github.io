@@ -13,14 +13,15 @@
   <script>
     // Sends phones straight to their own store; desktops stay on this page.
     (function () {
-      var APP_STORE = "https://apps.apple.com/app/id6747625932";
+      var APP_STORE = "https://apps.apple.com/app/apple-store/id6747625932";
+      var PT = "127915287"; // App Store Connect provider token (public, used only for campaign stats)
       var PLAY = "https://play.google.com/store/apps/details?id=com.hknfrt.waterflow";
       // Optional source tag, e.g. /get?src=tiktok, so installs can be traced per platform.
       var src = (new URLSearchParams(location.search).get("src") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
       if (src) {
         PLAY += "&referrer=" + encodeURIComponent("utm_source=" + src + "&utm_medium=social&utm_campaign=short_video");
-        APP_STORE += "?ct=" + encodeURIComponent(src);
       }
+      APP_STORE += "?pt=" + PT + "&ct=" + encodeURIComponent(src || "Waterflow-marketing") + "&mt=8";
       window.WF_LINKS = { appStore: APP_STORE, play: PLAY };
       var ua = navigator.userAgent || "";
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -62,7 +63,7 @@
     <h1>WaterFlow</h1>
     <p class="lead">Smart drink water reminders and one-tap logging. Free on iPhone and Android.</p>
     <div class="stores">
-      <a class="store" id="app-store" href="https://apps.apple.com/app/id6747625932">
+      <a class="store" id="app-store" href="https://apps.apple.com/app/apple-store/id6747625932?pt=127915287&ct=Waterflow-marketing&mt=8">
         <small>Download on the</small><strong>App Store</strong>
       </a>
       <a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.hknfrt.waterflow">
